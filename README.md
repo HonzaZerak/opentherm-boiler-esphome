@@ -23,6 +23,14 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
   Power the shield / D1 mini as described on the DIYLESS product page.
 * 2× DS18B20 probes (optional) + 4k7 pull-up resistor
 
+<p>
+<img src="https://diyless.com/products/master-opentherm-shield/carousel/master-opentherm-shield-2.png" width="230" alt="DIYLESS Master OpenTherm Shield – bottom side with pin labels">
+<img src="https://diyless.com/products/master-opentherm-shield/carousel/master-opentherm-shield-4.png" width="230" alt="DIYLESS Master OpenTherm Shield stacked on a D1 mini, OpenTherm cable in the terminal">
+</p>
+
+*The shield (pin labels on the bottom) and stacked on a D1 mini with the OpenTherm cable in the green terminal.
+Images © [DIYLESS](https://diyless.com/product/master-opentherm-shield), shown from their product page.*
+
 ## Wiring
 The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shield:
 | D1 mini | Shield |
