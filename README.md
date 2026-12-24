@@ -24,7 +24,7 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 * **[DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)** – plugs directly onto the
   D1 mini; the two-wire OpenTherm cable from the boiler goes into its green screw terminal.
   Power the shield / D1 mini as described on the DIYLESS product page.
-* 2× DS18B20 probes (optional) + 4k7 pull-up resistor
+* 2× DS18B20 probes (optional) – **no extra resistor needed**, the pull-up is already on the shield
 
 <p>
 <img src="https://diyless.com/products/master-opentherm-shield/carousel/master-opentherm-shield-2.png" width="230" alt="DIYLESS Master OpenTherm Shield – bottom side with pin labels">
@@ -48,13 +48,13 @@ The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shi
 |---|---|
 | D2 (GPIO4) | OpenTherm IN |
 | D1 (GPIO5) | OpenTherm OUT |
-| D5 (GPIO14) | DS18B20 bus (flow + return), 4k7 pull-up |
+| D5 (GPIO14) | DS18B20 bus (flow + return) (pull-up on the shield) |
 
 
 ### DS18B20 probes (optional)
 Two DS18B20 probes clamped on the **flow** and **return** pipes give temperatures independent of the boiler's own
 sensors (handy to check the boiler, or the real ΔT of the heating circuit). Both probes share one bus on D5:
-* DATA (yellow) → **D5**, VDD (red) → **3V3**, GND (black) → **G**, and a **4k7 resistor between DATA and VDD**
+* connect the probes to the shield as shown in the DIYLESS schematic (DATA → **D5**, VDD → **3V3**, GND → **G**) – **the shield already has the pull-up resistor**, nothing else is needed
 * insulate the probes against the pipe with a bit of thermal paste + insulation sleeve for correct readings
 
 The code is already in [`opentherm-boiler.yaml`](opentherm-boiler.yaml):

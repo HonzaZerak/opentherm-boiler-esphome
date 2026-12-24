@@ -29,7 +29,7 @@
 <text x="924" y="201" text-anchor="start" font-size="15">OpenTherm 2</text>
 <rect x="840" y="300" width="300" height="178" rx="12" fill="#f3e5f5" stroke="#37474f" stroke-width="2.5"/>
 <text x="990.0" y="330" text-anchor="middle" font-weight="bold" font-size="20">DS18B20 × 2 (optional)</text>
-<text x="990.0" y="352" text-anchor="middle" font-size="13" fill="#555">flow + return pipe, 4k7 DATA–VDD</text>
+<text x="990.0" y="352" text-anchor="middle" font-size="13" fill="#555">flow + return pipe – pull-up on the shield</text>
 <circle cx="840" cy="380" r="6" fill="#263238"/>
 <text x="854" y="385" text-anchor="start" font-size="15">DATA</text>
 <circle cx="840" cy="416" r="6" fill="#263238"/>
