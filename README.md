@@ -1,7 +1,8 @@
-# OpenTherm gas boiler → Home Assistant (ESPHome + DIYLESS Master OpenTherm Shield)
+# Viessmann Vitodens 111-W (OpenTherm boiler) → Home Assistant (ESPHome + DIYLESS Master OpenTherm Shield)
 
-Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the **DIYLESS Master OpenTherm Shield**
+Full OpenTherm control and monitoring of my **Viessmann Vitodens 111-W** gas boiler with a **D1 mini** and the **DIYLESS Master OpenTherm Shield**
 (ESPHome `opentherm` component) plus two DS18B20 probes on the flow/return pipes.
+It works with **any OpenTherm boiler** – only the fault-code texts in the YAML are Vitodens-specific.
 
 > ☕ **Like it? Support the project:** [ko-fi.com/honza26255](https://ko-fi.com/honza26255) ☕ – thank you!
 
