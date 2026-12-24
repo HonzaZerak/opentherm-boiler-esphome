@@ -34,6 +34,16 @@ The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shi
 Put the addresses of **your** DS18B20 probes into the YAML (see the ESPHome log).
 Entity names are in Czech – rename them as you like.
 
+## Code
+The complete ESPHome firmware is in **[`opentherm-boiler.yaml`](opentherm-boiler.yaml)**.
+
+1. In the ESPHome Device Builder (Home Assistant add-on) create a new device and replace its YAML with the content of `opentherm-boiler.yaml`
+   (or copy the file into your `esphome/` folder).
+2. Add these keys to your ESPHome `secrets.yaml`: `wifi_ssid`, `wifi_password`, `api_encryption_key`, `ap_password`
+   (only the ones the YAML uses – look for `!secret`).
+3. Adjust the pins / sensor addresses marked in the comments, then **Install** (first time over USB, later over Wi-Fi).
+4. Home Assistant discovers the device automatically (ESPHome integration).
+
 ## ⚠️ Disclaimer
 Gas appliance – connect only to the boiler's OpenTherm terminals (low voltage), never to mains. At your own risk.
 
