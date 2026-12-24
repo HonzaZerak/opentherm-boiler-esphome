@@ -9,12 +9,12 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 * Heating / DHW enable, **flow setpoint**, **DHW setpoint**, **max. modulation** (numbers in HA)
 * Boiler temperature, DHW temperature, outdoor temperature (OT), modulation, flame, heating/DHW active, fault flags
 * Boiler limits (DHW / CH min–max, OTC limits), OpenTherm version, device type/ID
-* **Fault code with human-readable description and "what to do"** (Czech texts in the YAML)
+* **Fault code with human-readable description and "what to do"** (texts for the Viessmann Vitodens 111-W – adapt the table in the YAML to your boiler)
 * DS18B20 flow & return temperature (independent of the boiler sensors) on D5
 * Wi-Fi tuned for stability (no power save), reset-reason diagnostics
 
 ![Entities in Home Assistant](docs/ha-entities.png)
-*What you get in Home Assistant – real entities from my installation (entity names in Czech).*
+*What you get in Home Assistant – real entities and values from my installation.*
 
 ## Hardware used
 * **Wemos D1 mini** (ESP8266)
@@ -40,7 +40,6 @@ The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shi
 | D5 (GPIO14) | DS18B20 bus (flow + return), 4k7 pull-up |
 
 Put the addresses of **your** DS18B20 probes into the YAML (see the ESPHome log).
-Entity names are in Czech – rename them as you like.
 
 ## Code
 The complete ESPHome firmware is in **[`opentherm-boiler.yaml`](opentherm-boiler.yaml)**.
@@ -74,7 +73,3 @@ Gas appliance – connect only to the boiler's OpenTherm terminals (low voltage)
 ## License
 
 MIT – see [LICENSE](LICENSE).
-
----
-### 🇨🇿 Česky
-Řízení a sledování plynového kotle přes OpenTherm (D1 mini + DIYLESS shield): teploty, modulace, plamen, chyby s popisem.
