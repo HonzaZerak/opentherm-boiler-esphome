@@ -32,6 +32,8 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 Images © [DIYLESS](https://diyless.com/product/master-opentherm-shield), shown from their product page.*
 
 ## Wiring
+![Wiring schematic](docs/wiring.png)
+
 The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shield:
 | D1 mini | Shield |
 |---|---|
@@ -50,6 +52,43 @@ The complete ESPHome firmware is in **[`opentherm-boiler.yaml`](opentherm-boiler
    (only the ones the YAML uses – look for `!secret`).
 3. Adjust the pins / sensor addresses marked in the comments, then **Install** (first time over USB, later over Wi-Fi).
 4. Home Assistant discovers the device automatically (ESPHome integration).
+
+## Home Assistant examples
+Notify on a boiler fault with the description and what to do:
+```yaml
+automation:
+  - alias: "Boiler fault"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.opentherm_boiler_fault
+        to: "on"
+    actions:
+      - action: notify.mobile_app_your_phone
+        data:
+          title: "Boiler fault {{ states('sensor.opentherm_boiler_error_code') }}"
+          message: >
+            {{ states('sensor.opentherm_boiler_error_description') }} –
+            {{ states('sensor.opentherm_boiler_what_to_do') }}
+```
+Dashboard card:
+```yaml
+type: entities
+title: Boiler
+entities:
+  - switch.opentherm_boiler_heating_enabled
+  - number.opentherm_boiler_flow_setpoint
+  - number.opentherm_boiler_dhw_setpoint
+  - sensor.opentherm_boiler_boiler_temperature
+  - sensor.opentherm_boiler_dhw_temperature
+  - sensor.opentherm_boiler_modulation
+  - binary_sensor.opentherm_boiler_flame
+  - sensor.opentherm_boiler_error_code
+```
+
+## Troubleshooting
+* **All values unknown** – check the 2-wire OpenTherm cable and that the boiler is set to OpenTherm (not On/Off) mode.
+* **Error code A9** – OpenTherm communication error: check the cable and the shield.
+* **Error descriptions don't match your boiler** – the table in the YAML is for the Vitodens 111-W; edit it for your model.
 
 ## ⚠️ Disclaimer
 Gas appliance – connect only to the boiler's OpenTherm terminals (low voltage), never to mains. At your own risk.

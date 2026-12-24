@@ -59,7 +59,7 @@ number:
 
     # Flow (CH) setpoint
     t_set:
-      name: "Boiler - flow setpoint"
+      name: "Flow setpoint"
       id: kotel_t_set
       min_value: 20
       max_value: 70
@@ -67,7 +67,7 @@ number:
 
     # DHW setpoint
     t_dhw_set:
-      name: "Boiler - DHW setpoint"
+      name: "DHW setpoint"
       id: kotel_t_dhw_set
       min_value: 0
       max_value: 80
@@ -75,7 +75,7 @@ number:
 
     # Maximum modulation
     max_rel_mod_level:
-      name: "Boiler - max. modulation"
+      name: "Max. modulation"
       id: kotel_max_modulace
       min_value: 0
       max_value: 100
@@ -99,18 +99,18 @@ one_wire:
 sensor:
   # ESP dropout diagnostics (weak signal vs. restart)
   - platform: wifi_signal
-    name: "OpenTherm - WiFi signal"
+    name: "WiFi signal"
     update_interval: 60s
     entity_category: diagnostic
 
   - platform: uptime
-    name: "OpenTherm - uptime"
+    name: "Uptime"
     update_interval: 60s
     entity_category: diagnostic
 
   - platform: dallas_temp
     address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
-    name: "Boiler - return water (DS18B20)"
+    name: "Return water (DS18B20)"
     id: kotel_vratna_voda_dallas
     unit_of_measurement: "°C"
     accuracy_decimals: 1
@@ -118,7 +118,7 @@ sensor:
 
   - platform: dallas_temp
     address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
-    name: "Boiler - flow water (DS18B20)"
+    name: "Flow water (DS18B20)"
     id: kotel_vystupni_voda_dallas
     unit_of_measurement: "°C"
     accuracy_decimals: 1
@@ -131,13 +131,13 @@ sensor:
     # -----------------------------------------------------
 
     rel_mod_level:
-      name: "Boiler - modulation"
+      name: "Modulation"
       id: kotel_modulace
       unit_of_measurement: "%"
       accuracy_decimals: 1
 
     t_boiler:
-      name: "Boiler - boiler temperature"
+      name: "Boiler temperature"
       id: kotel_teplota
       unit_of_measurement: "°C"
       accuracy_decimals: 1
@@ -147,7 +147,7 @@ sensor:
     # -----------------------------------------------------
 
     t_dhw:
-      name: "Boiler - DHW temperature"
+      name: "DHW temperature"
       id: kotel_teplota_tuv
       unit_of_measurement: "°C"
       accuracy_decimals: 1
@@ -157,7 +157,7 @@ sensor:
     # -----------------------------------------------------
 
     t_outside:
-      name: "Boiler - outdoor temperature (OT)"
+      name: "Outdoor temperature (OT)"
       id: kotel_venkovni_teplota
       unit_of_measurement: "°C"
       accuracy_decimals: 1
@@ -195,31 +195,31 @@ sensor:
     # -----------------------------------------------------
 
     t_dhw_set_ub:
-      name: "Boiler - DHW upper limit"
+      name: "DHW upper limit"
       id: kotel_tuv_limit_horni
       unit_of_measurement: "°C"
       accuracy_decimals: 1
 
     t_dhw_set_lb:
-      name: "Boiler - DHW lower limit"
+      name: "DHW lower limit"
       id: kotel_tuv_limit_dolni
       unit_of_measurement: "°C"
       accuracy_decimals: 1
 
     max_t_set_ub:
-      name: "Boiler - CH upper limit"
+      name: "CH upper limit"
       id: kotel_max_t_set_horni
       unit_of_measurement: "°C"
       accuracy_decimals: 1
 
     max_t_set_lb:
-      name: "Boiler - CH lower limit"
+      name: "CH lower limit"
       id: kotel_max_t_set_dolni
       unit_of_measurement: "°C"
       accuracy_decimals: 1
 
     t_dhw_set:
-      name: "Boiler - DHW setting"
+      name: "DHW setting"
       id: kotel_tuv_setpoint
       unit_of_measurement: "°C"
       accuracy_decimals: 1
@@ -229,22 +229,22 @@ sensor:
     # -----------------------------------------------------
 
     opentherm_version_device:
-      name: "Boiler - OpenTherm version"
+      name: "OpenTherm version"
       id: kotel_ot_verze
       accuracy_decimals: 2
 
     device_type:
-      name: "Boiler - device type"
+      name: "Device type"
       id: kotel_typ_zarizeni
       accuracy_decimals: 0
 
     device_version:
-      name: "Boiler - device version"
+      name: "Device version"
       id: kotel_verze_zarizeni
       accuracy_decimals: 0
 
     device_id:
-      name: "Boiler - device ID"
+      name: "Device ID"
       id: kotel_id_zarizeni
       accuracy_decimals: 0
 
@@ -253,12 +253,12 @@ sensor:
     # -----------------------------------------------------
 
     otc_hc_ratio_ub:
-      name: "Boiler - OTC upper limit"
+      name: "OTC upper limit"
       id: kotel_otc_horni
       accuracy_decimals: 1
 
     otc_hc_ratio_lb:
-      name: "Boiler - OTC lower limit"
+      name: "OTC lower limit"
       id: kotel_otc_dolni
       accuracy_decimals: 1
 
@@ -267,7 +267,7 @@ sensor:
     # -----------------------------------------------------
 
     oem_fault_code:
-      name: "Boiler - error code (number)"
+      name: "Error code (number)"
       id: kotel_kod_chyby
       entity_category: diagnostic
       on_value:
@@ -329,19 +329,19 @@ sensor:
 text_sensor:
   - platform: debug
     reset_reason:
-      name: "OpenTherm - reset reason"
+      name: "Reset reason"
       entity_category: diagnostic
 
   - platform: template
-    name: "Boiler - error code"
+    name: "Error code"
     id: kotel_kod_chyby_hex
 
   - platform: template
-    name: "Boiler - error description"
+    name: "Error description"
     id: kotel_chyba_popis
 
   - platform: template
-    name: "Boiler - what to do"
+    name: "What to do"
     id: kotel_chyba_postup
 
 # =========================================================
@@ -357,37 +357,37 @@ binary_sensor:
     # -----------------------------------------------------
 
     fault_indication:
-      name: "Boiler - fault"
+      name: "Fault"
       id: kotel_porucha
       entity_category: diagnostic
 
     ch_active:
-      name: "Boiler - heating active"
+      name: "Heating active"
       id: kotel_topeni_aktivni
 
     dhw_active:
-      name: "Boiler - DHW active"
+      name: "DHW active"
       id: kotel_tuv_aktivni
 
     flame_on:
-      name: "Boiler - flame"
+      name: "Flame"
       id: kotel_plamen
 
     cooling_active:
-      name: "Boiler - cooling active"
+      name: "Cooling active"
       id: kotel_chlazeni_aktivni
 
     ch2_active:
-      name: "Boiler - CH2 heating active"
+      name: "CH2 heating active"
       id: kotel_ch2_aktivni
 
     diagnostic_indication:
-      name: "Boiler - diagnostic event"
+      name: "Diagnostic event"
       id: kotel_diagnostika
       entity_category: diagnostic
 
     electricity_production:
-      name: "Boiler - electricity production"
+      name: "Electricity production"
       id: kotel_vyroba_elektriny
 
     # -----------------------------------------------------
@@ -395,42 +395,42 @@ binary_sensor:
     # -----------------------------------------------------
 
     dhw_present:
-      name: "Boiler - DHW present"
+      name: "DHW present"
       id: kotel_tuv_pritomna
       entity_category: diagnostic
 
     control_type_on_off:
-      name: "Boiler - on-off control"
+      name: "On-off control"
       id: kotel_rizeni_onoff
       entity_category: diagnostic
 
     cooling_supported:
-      name: "Boiler - cooling supported"
+      name: "Cooling supported"
       id: kotel_chlazeni_podporovano
       entity_category: diagnostic
 
     dhw_storage_tank:
-      name: "Boiler - DHW storage tank"
+      name: "DHW storage tank"
       id: kotel_zasobnik_tuv
       entity_category: diagnostic
 
     controller_pump_control_allowed:
-      name: "Boiler - pump control allowed"
+      name: "Pump control allowed"
       id: kotel_rizeni_cerpadla_povoleno
       entity_category: diagnostic
 
     ch2_present:
-      name: "Boiler - CH2 present"
+      name: "CH2 present"
       id: kotel_ch2_pritomno
       entity_category: diagnostic
 
     water_filling:
-      name: "Boiler - water filling"
+      name: "Water filling"
       id: kotel_dopousteni_vody
       entity_category: diagnostic
 
     heat_mode:
-      name: "Boiler - heat-cool mode"
+      name: "Heat-cool mode"
       id: kotel_rezim_topeni
       entity_category: diagnostic
 
@@ -439,22 +439,22 @@ binary_sensor:
     # -----------------------------------------------------
 
     dhw_setpoint_transfer_enabled:
-      name: "Boiler - DHW setpoint transfer enabled"
+      name: "DHW setpoint transfer enabled"
       id: kotel_prenos_tuv
       entity_category: diagnostic
 
     max_ch_setpoint_transfer_enabled:
-      name: "Boiler - max. CH setpoint transfer enabled"
+      name: "Max. CH setpoint transfer enabled"
       id: kotel_prenos_max_topeni
       entity_category: diagnostic
 
     dhw_setpoint_rw:
-      name: "Boiler - DHW setpoint read-write"
+      name: "DHW setpoint read-write"
       id: kotel_tuv_rw
       entity_category: diagnostic
 
     max_ch_setpoint_rw:
-      name: "Boiler - max. CH setpoint read-write"
+      name: "Max. CH setpoint read-write"
       id: kotel_max_topeni_rw
       entity_category: diagnostic
 
@@ -463,32 +463,32 @@ binary_sensor:
     # -----------------------------------------------------
 
     service_request:
-      name: "Boiler - service request"
+      name: "Service request"
       id: kotel_servis
       entity_category: diagnostic
 
     lockout_reset:
-      name: "Boiler - lockout reset"
+      name: "Lockout reset"
       id: kotel_lockout
       entity_category: diagnostic
 
     low_water_pressure:
-      name: "Boiler - low water pressure"
+      name: "Low water pressure"
       id: kotel_nizky_tlak
       entity_category: diagnostic
 
     flame_fault:
-      name: "Boiler - flame fault"
+      name: "Flame fault"
       id: kotel_porucha_plamene
       entity_category: diagnostic
 
     air_pressure_fault:
-      name: "Boiler - air pressure fault"
+      name: "Air pressure fault"
       id: kotel_porucha_vzduchu
       entity_category: diagnostic
 
     water_over_temp:
-      name: "Boiler - water overtemperature"
+      name: "Water overtemperature"
       id: kotel_prehriti
       entity_category: diagnostic
 
@@ -501,37 +501,37 @@ switch:
   - platform: opentherm
 
     ch_enable:
-      name: "Boiler - heating enabled"
+      name: "Heating enabled"
       id: kotel_topeni_povoleno
       restore_mode: RESTORE_DEFAULT_ON
 
     dhw_enable:
-      name: "Boiler - DHW enabled"
+      name: "DHW enabled"
       id: kotel_tuv_povoleno
       restore_mode: RESTORE_DEFAULT_ON
 
     cooling_enable:
-      name: "Boiler - cooling enabled"
+      name: "Cooling enabled"
       id: kotel_chlazeni_povoleno
 
     otc_active:
-      name: "Boiler - OTC (weather compensation) enabled"
+      name: "OTC (weather compensation) enabled"
       id: kotel_otc_aktivni
 
     ch2_active:
-      name: "Boiler - CH2 enabled"
+      name: "CH2 enabled"
       id: kotel_ch2_povoleno
 
     summer_mode_active:
-      name: "Boiler - summer mode"
+      name: "Summer mode"
       id: kotel_letni_rezim
 
     dhw_block:
-      name: "Boiler - DHW blocking"
+      name: "DHW blocking"
       id: kotel_blokace_tuv
 
 # ESP restart (e.g. used by an automation when the boiler does not fire)
 button:
   - platform: restart
-    name: "OpenTherm - restart ESP"
+    name: "Restart ESP"
     entity_category: diagnostic

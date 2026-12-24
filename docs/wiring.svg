@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" font-family="DejaVu Sans, Arial">
+<rect width="1180" height="540" fill="#fff"/>
+<text x="590.0" y="38" text-anchor="middle" font-size="24" font-weight="bold">OpenTherm boiler ← D1 mini + DIYLESS shield</text>
+<rect x="40" y="80" width="280" height="250" rx="12" fill="#e3f2fd" stroke="#37474f" stroke-width="2.5"/>
+<text x="180.0" y="110" text-anchor="middle" font-weight="bold" font-size="20">D1 mini (ESP8266)</text>
+<circle cx="320" cy="160" r="6" fill="#263238"/>
+<text x="306" y="165" text-anchor="end" font-size="15">D2 (GPIO4) – OT IN</text>
+<circle cx="320" cy="196" r="6" fill="#263238"/>
+<text x="306" y="201" text-anchor="end" font-size="15">D1 (GPIO5) – OT OUT</text>
+<circle cx="320" cy="232" r="6" fill="#263238"/>
+<text x="306" y="237" text-anchor="end" font-size="15">D5 (GPIO14)</text>
+<circle cx="320" cy="268" r="6" fill="#263238"/>
+<text x="306" y="273" text-anchor="end" font-size="15">3V3</text>
+<circle cx="320" cy="304" r="6" fill="#263238"/>
+<text x="306" y="309" text-anchor="end" font-size="15">G</text>
+<rect x="490" y="80" width="290" height="142" rx="12" fill="#e8f5e9" stroke="#37474f" stroke-width="2.5"/>
+<text x="635.0" y="110" text-anchor="middle" font-weight="bold" font-size="20">DIYLESS Master OT Shield</text>
+<text x="635.0" y="132" text-anchor="middle" font-size="13" fill="#555">stacked on the D1 mini</text>
+<circle cx="490" cy="160" r="6" fill="#263238"/>
+<text x="504" y="165" text-anchor="start" font-size="15">IN</text>
+<circle cx="490" cy="196" r="6" fill="#263238"/>
+<text x="504" y="201" text-anchor="start" font-size="15">OUT</text>
+<rect x="910" y="80" width="230" height="142" rx="12" fill="#fff3e0" stroke="#37474f" stroke-width="2.5"/>
+<text x="1025.0" y="110" text-anchor="middle" font-weight="bold" font-size="20">Boiler</text>
+<text x="1025.0" y="132" text-anchor="middle" font-size="13" fill="#555">OpenTherm terminals</text>
+<circle cx="910" cy="160" r="6" fill="#263238"/>
+<text x="924" y="165" text-anchor="start" font-size="15">OpenTherm 1</text>
+<circle cx="910" cy="196" r="6" fill="#263238"/>
+<text x="924" y="201" text-anchor="start" font-size="15">OpenTherm 2</text>
+<rect x="840" y="300" width="300" height="178" rx="12" fill="#f3e5f5" stroke="#37474f" stroke-width="2.5"/>
+<text x="990.0" y="330" text-anchor="middle" font-weight="bold" font-size="20">DS18B20 × 2 (optional)</text>
+<text x="990.0" y="352" text-anchor="middle" font-size="13" fill="#555">flow + return pipe, 4k7 DATA–VDD</text>
+<circle cx="840" cy="380" r="6" fill="#263238"/>
+<text x="854" y="385" text-anchor="start" font-size="15">DATA</text>
+<circle cx="840" cy="416" r="6" fill="#263238"/>
+<text x="854" y="421" text-anchor="start" font-size="15">VDD</text>
+<circle cx="840" cy="452" r="6" fill="#263238"/>
+<text x="854" y="457" text-anchor="start" font-size="15">GND</text>
+<polyline points="320,160 405.0,160 405.0,160 490,160" fill="none" stroke="#1565c0" stroke-width="4"/>
+<polyline points="320,196 405.0,196 405.0,196 490,196" fill="none" stroke="#6a1b9a" stroke-width="4"/>
+<text x="635" y="210" text-anchor="middle" font-size="12" fill="#555">(via the shield header)</text>
+<circle cx="780" cy="160" r="6" fill="#263238"/><circle cx="780" cy="196" r="6" fill="#263238"/><text x="766" y="165" text-anchor="end" font-size="14">OT</text><text x="766" y="201" text-anchor="end" font-size="14">OT</text>
+<polyline points="780,160 845.0,160 845.0,160 910,160" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<text x="851.0" y="156.0" font-size="12" fill="#2e7d32">2-wire</text>
+<polyline points="780,196 845.0,196 845.0,196 910,196" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<polyline points="320,232 440,232 440,380 840,380" fill="none" stroke="#ef6c00" stroke-width="4"/>
+<polyline points="320,268 420,268 420,416 840,416" fill="none" stroke="#d32f2f" stroke-width="4"/>
+<polyline points="320,304 400,304 400,452 840,452" fill="none" stroke="#000" stroke-width="4"/>
+<text x="30" y="520" font-size="15" fill="#c62828">OpenTherm is low voltage, polarity-free – never connect the shield to mains terminals. Power as described by DIYLESS.</text>
+</svg>
