@@ -1,0 +1,537 @@
+esphome:
+  name: opentherm-boiler
+  friendly_name: OpenTherm boiler
+
+esp8266:
+  board: d1_mini
+
+logger:
+  level: DEBUG
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  # 26.10.: proti krátkým výpadkům (37× za týden, většinou 1–20 s) – bez úsporného režimu, plný vysílací výkon
+  power_save_mode: none
+  output_power: 20.5dB
+  password: !secret wifi_password
+
+  ap:
+    ssid: "OpenTherm-Fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+debug:
+  update_interval: 60s
+
+# =========================================================
+# OPENTHERM
+# DIYLESS Master OpenTherm Shield
+#
+# D1 mini:
+# D2 = GPIO4 = OpenTherm IN
+# D1 = GPIO5 = OpenTherm OUT
+# =========================================================
+
+opentherm:
+  in_pin: GPIO4
+  out_pin: GPIO5
+
+  # Stabilnější komunikace s kotlem
+  sync_mode: true
+
+  # Povolit topení a TUV
+  ch_enable: true
+  dhw_enable: true
+
+# =========================================================
+# OPEN THERM ČÍSELNÉ HODNOTY / ŘÍZENÍ
+# =========================================================
+
+number:
+
+  - platform: opentherm
+
+    # Požadovaná teplota topné vody
+    t_set:
+      name: "Kotel - požadovaná teplota topné vody"
+      id: kotel_t_set
+      min_value: 20
+      max_value: 70
+      step: 1
+
+    # Požadovaná teplota TUV
+    t_dhw_set:
+      name: "Kotel - požadovaná teplota TUV"
+      id: kotel_t_dhw_set
+      min_value: 0
+      max_value: 80
+      step: 1
+
+    # Maximální modulace
+    max_rel_mod_level:
+      name: "Kotel - maximální modulace"
+      id: kotel_max_modulace
+      min_value: 0
+      max_value: 100
+      step: 1
+
+# =========================================================
+# DALLAS DS18B20 - VRATNÁ A VÝSTUPNÍ VODA (obě čidla na jedné sběrnici)
+# D5 = GPIO14
+# Vratka: <DS18B20 address>
+# Výstup: <DS18B20 address>
+# =========================================================
+
+one_wire:
+  - platform: gpio
+    pin: GPIO14
+
+# =========================================================
+# OPEN THERM SENZORY
+# =========================================================
+
+sensor:
+  # diagnostika výpadků ESP (slabý signál vs. restart), přidáno 23.10.2026
+  - platform: wifi_signal
+    name: "OpenTherm - WiFi signál"
+    update_interval: 60s
+    entity_category: diagnostic
+
+  - platform: uptime
+    name: "OpenTherm - doba běhu"
+    update_interval: 60s
+    entity_category: diagnostic
+
+  - platform: dallas_temp
+    address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
+    name: "Kotel - vratná voda Dallas"
+    id: kotel_vratna_voda_dallas
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: 10s
+
+  - platform: dallas_temp
+    address: 0x0000000000000000   # <-- your DS18B20 address (see ESPHome log)
+    name: "Kotel - výstupní voda Dallas"
+    id: kotel_vystupni_voda_dallas
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: 10s
+  
+  - platform: opentherm
+
+    # -----------------------------------------------------
+    # HLAVNÍ TOPENÍ
+    # -----------------------------------------------------
+
+    rel_mod_level:
+      name: "Kotel - modulace"
+      id: kotel_modulace
+      unit_of_measurement: "%"
+      accuracy_decimals: 1
+
+    t_boiler:
+      name: "Kotel - teplota kotle"
+      id: kotel_teplota
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    # -----------------------------------------------------
+    # TUV
+    # -----------------------------------------------------
+
+    t_dhw:
+      name: "Kotel - teplota TUV"
+      id: kotel_teplota_tuv
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    # -----------------------------------------------------
+    # VENKOVNÍ / EKVITERMNÍ
+    # -----------------------------------------------------
+
+    t_outside:
+      name: "Kotel - venkovní teplota OT"
+      id: kotel_venkovni_teplota
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    # -----------------------------------------------------
+    # SOLÁR / AKUMULACE
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # DRUHÝ TOPNÝ OKRUH
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # SPALINY
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # VENTILÁTOR
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # PLAMEN
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # POČÍTADLA STARTŮ
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # PROVOZNÍ HODINY
+    # -----------------------------------------------------
+
+    # -----------------------------------------------------
+    # LIMITY A NASTAVENÍ KOTLE
+    # -----------------------------------------------------
+
+    t_dhw_set_ub:
+      name: "Kotel - horní limit TUV"
+      id: kotel_tuv_limit_horni
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    t_dhw_set_lb:
+      name: "Kotel - dolní limit TUV"
+      id: kotel_tuv_limit_dolni
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    max_t_set_ub:
+      name: "Kotel - horní limit topné vody"
+      id: kotel_max_t_set_horni
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    max_t_set_lb:
+      name: "Kotel - dolní limit topné vody"
+      id: kotel_max_t_set_dolni
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    t_dhw_set:
+      name: "Kotel - nastavení TUV"
+      id: kotel_tuv_setpoint
+      unit_of_measurement: "°C"
+      accuracy_decimals: 1
+
+    # -----------------------------------------------------
+    # IDENTIFIKACE OPEN THERM ZAŘÍZENÍ
+    # -----------------------------------------------------
+
+    opentherm_version_device:
+      name: "Kotel - verze OpenTherm"
+      id: kotel_ot_verze
+      accuracy_decimals: 2
+
+    device_type:
+      name: "Kotel - typ zařízení"
+      id: kotel_typ_zarizeni
+      accuracy_decimals: 0
+
+    device_version:
+      name: "Kotel - verze zařízení"
+      id: kotel_verze_zarizeni
+      accuracy_decimals: 0
+
+    device_id:
+      name: "Kotel - ID zařízení"
+      id: kotel_id_zarizeni
+      accuracy_decimals: 0
+
+    # -----------------------------------------------------
+    # OTC
+    # -----------------------------------------------------
+
+    otc_hc_ratio_ub:
+      name: "Kotel - OTC horní limit"
+      id: kotel_otc_horni
+      accuracy_decimals: 1
+
+    otc_hc_ratio_lb:
+      name: "Kotel - OTC dolní limit"
+      id: kotel_otc_dolni
+      accuracy_decimals: 1
+
+    # -----------------------------------------------------
+    # KÓD CHYBY (OpenTherm ID5 LB)
+    # -----------------------------------------------------
+
+    oem_fault_code:
+      name: "Kotel - kód chyby (číslo)"
+      id: kotel_kod_chyby
+      entity_category: diagnostic
+      on_value:
+        - lambda: |-
+            // Kódy chyb Vitodens 111-W B1LB (servisní návod 5677 219, str. 55–58)
+            struct Chyba { uint8_t kod; const char *disp; const char *dopad; const char *popis; const char *postup; };
+            static const Chyba T[] = {
+              {0x0C, "0C", "Hořák blokován", "Příliš nízké síťové napětí", "Zkontrolovat napájení."},
+              {0x10, "10", "Trvalý provoz", "Zkrat čidla venkovní teploty", "Zkontrolovat čidlo venkovní teploty a kabel."},
+              {0x18, "18", "Trvalý provoz", "Přerušení čidla venkovní teploty", "Zkontrolovat čidlo venkovní teploty a kabel."},
+              {0x30, "30", "Hořák blokován", "Zkrat čidla teploty kotle", "Zkontrolovat čidlo teploty kotle."},
+              {0x38, "38", "Hořák blokován", "Přerušení čidla teploty kotle", "Zkontrolovat čidlo teploty kotle."},
+              {0x50, "50", "Bez ohřevu TUV", "Zkrat čidla zásobníku", "Zkontrolovat čidlo zásobníku."},
+              {0x51, "51", "Bez ohřevu TUV", "Zkrat čidla výstupní teploty TUV", "Zkontrolovat čidlo výstupní teploty TUV."},
+              {0x58, "58", "Bez ohřevu TUV", "Přerušení čidla zásobníku", "Zkontrolovat čidlo zásobníku."},
+              {0x59, "59", "Bez ohřevu TUV", "Přerušení čidla výstupní teploty TUV", "Zkontrolovat čidlo výstupní teploty TUV a konektor."},
+              {0xA9, "A9", "Provoz bez OpenTherm", "Chyba komunikace OpenTherm", "Zkontrolovat připojení a kabel OpenTherm, případně ESP/shield."},
+              {0xB0, "b0", "Hořák blokován", "Zkrat čidla teploty spalin", "Zkontrolovat čidlo spalin."},
+              {0xB8, "b8", "Hořák blokován", "Přerušení čidla teploty spalin", "Zkontrolovat čidlo spalin."},
+              {0xE3, "E3", "Hořák v poruše", "Porucha bezpečnostního řetězce", "Zkontrolovat omezovač teploty a kabely, případně řídicí jednotku."},
+              {0xE5, "E5", "Hořák blokován", "Vnitřní chyba", "Zkontrolovat ionizační elektrodu a kabely. Reset."},
+              {0xF0, "F0", "Hořák blokován", "Vnitřní chyba", "Vyměnit řídicí jednotku."},
+              {0xF1, "F1", "Hořák v poruše", "Překročena max. teplota spalin", "Zkontrolovat tlak vody, oběhové čerpadlo, odvzdušnit. Reset."},
+              {0xF2, "F2", "Hořák v poruše", "Zareagoval omezovač teploty", "Zkontrolovat tlak vody, čerpadlo, odvzdušnit, omezovač teploty. Reset."},
+              {0xF3, "F3", "Hořák v poruše", "Signál plamene už při startu hořáku", "Zkontrolovat ionizační elektrodu a kabel. Reset."},
+              {0xF4, "F4", "Hořák v poruše", "Nezjištěn signál plamene", "Zkontrolovat ionizační elektrodu, tlak plynu, plynovou armaturu, zapalování a odvod kondenzátu. Reset."},
+              {0xF8, "F8", "Hořák v poruše", "Plynový ventil zavírá pozdě", "Zkontrolovat plynovou armaturu. Reset."},
+              {0xF9, "F9", "Hořák v poruše", "Nízké otáčky ventilátoru při startu", "Zkontrolovat ventilátor, kabely a napájení. Reset."},
+              {0xFA, "FA", "Hořák v poruše", "Ventilátor se nezastavil", "Zkontrolovat ventilátor a kabely. Reset."},
+              {0xFC, "FC", "Hořák blokován", "Vadné řízení ventilátoru (řídicí jednotka)", "Zkontrolovat kabel ventilátoru, případně vyměnit řídicí jednotku."},
+              {0xFD, "Fd", "Hořák blokován", "Porucha řídicí jednotky hořáku", "Zkontrolovat zapalovací elektrody a kabely, rušení (EMC). Reset; trvá-li, vyměnit řídicí jednotku."},
+              {0xFF, "FF", "Hořák blokován", "Porucha řídicí jednotky hořáku", "Zkontrolovat zapalovací elektrody a kabely, rušení (EMC). Reset; trvá-li, vyměnit řídicí jednotku."},
+            };
+            const uint8_t kod = (uint8_t) x;
+            if (!id(kotel_porucha).state && kod == 0) {
+              id(kotel_kod_chyby_hex).publish_state("bez chyby");
+              id(kotel_chyba_popis).publish_state("Bez chyby");
+              id(kotel_chyba_postup).publish_state("");
+              return;
+            }
+            for (const auto &c : T) {
+              if (c.kod == kod) {
+                id(kotel_kod_chyby_hex).publish_state(c.disp);
+                id(kotel_chyba_popis).publish_state(std::string(c.popis) + " (" + c.dopad + ")");
+                id(kotel_chyba_postup).publish_state(c.postup);
+                return;
+              }
+            }
+            char buf[8];
+            snprintf(buf, sizeof(buf), "%X", (unsigned) kod);
+            id(kotel_kod_chyby_hex).publish_state(buf);
+            id(kotel_chyba_popis).publish_state(kod == 0 ? "Porucha bez kódu" : "Neznámý kód chyby");
+            id(kotel_chyba_postup).publish_state("Podívat se na displej kotle.");
+
+# =========================================================
+# KÓD CHYBY JAKO NA DISPLEJI (šestnáctkově, např. 59, A9)
+# =========================================================
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: "OpenTherm - důvod restartu"
+      entity_category: diagnostic
+
+  - platform: template
+    name: "Kotel - kód chyby"
+    id: kotel_kod_chyby_hex
+
+  - platform: template
+    name: "Kotel - popis chyby"
+    id: kotel_chyba_popis
+
+  - platform: template
+    name: "Kotel - co dělat při chybě"
+    id: kotel_chyba_postup
+
+# =========================================================
+# OPEN THERM BINARY SENZORY
+# =========================================================
+
+binary_sensor:
+
+  - platform: opentherm
+
+    # -----------------------------------------------------
+    # AKTUÁLNÍ STAV
+    # -----------------------------------------------------
+
+    fault_indication:
+      name: "Kotel - porucha"
+      id: kotel_porucha
+      entity_category: diagnostic
+
+    ch_active:
+      name: "Kotel - topení aktivní"
+      id: kotel_topeni_aktivni
+
+    dhw_active:
+      name: "Kotel - TUV aktivní"
+      id: kotel_tuv_aktivni
+
+    flame_on:
+      name: "Kotel - plamen"
+      id: kotel_plamen
+
+    cooling_active:
+      name: "Kotel - chlazení aktivní"
+      id: kotel_chlazeni_aktivni
+
+    ch2_active:
+      name: "Kotel - topení CH2 aktivní"
+      id: kotel_ch2_aktivni
+
+    diagnostic_indication:
+      name: "Kotel - diagnostická událost"
+      id: kotel_diagnostika
+      entity_category: diagnostic
+
+    electricity_production:
+      name: "Kotel - výroba elektřiny"
+      id: kotel_vyroba_elektriny
+
+    # -----------------------------------------------------
+    # KONFIGURACE KOTLE
+    # -----------------------------------------------------
+
+    dhw_present:
+      name: "Kotel - TUV přítomna"
+      id: kotel_tuv_pritomna
+      entity_category: diagnostic
+
+    control_type_on_off:
+      name: "Kotel - řízení On Off"
+      id: kotel_rizeni_onoff
+      entity_category: diagnostic
+
+    cooling_supported:
+      name: "Kotel - chlazení podporováno"
+      id: kotel_chlazeni_podporovano
+      entity_category: diagnostic
+
+    dhw_storage_tank:
+      name: "Kotel - zásobník TUV"
+      id: kotel_zasobnik_tuv
+      entity_category: diagnostic
+
+    controller_pump_control_allowed:
+      name: "Kotel - řízení čerpadla povoleno"
+      id: kotel_rizeni_cerpadla_povoleno
+      entity_category: diagnostic
+
+    ch2_present:
+      name: "Kotel - CH2 přítomno"
+      id: kotel_ch2_pritomno
+      entity_category: diagnostic
+
+    water_filling:
+      name: "Kotel - dopouštění vody"
+      id: kotel_dopousteni_vody
+      entity_category: diagnostic
+
+    heat_mode:
+      name: "Kotel - režim topení chlazení"
+      id: kotel_rezim_topeni
+      entity_category: diagnostic
+
+    # -----------------------------------------------------
+    # VZDÁLENÉ NASTAVENÍ
+    # -----------------------------------------------------
+
+    dhw_setpoint_transfer_enabled:
+      name: "Kotel - přenos nastavení TUV povolen"
+      id: kotel_prenos_tuv
+      entity_category: diagnostic
+
+    max_ch_setpoint_transfer_enabled:
+      name: "Kotel - přenos maxima topení povolen"
+      id: kotel_prenos_max_topeni
+      entity_category: diagnostic
+
+    dhw_setpoint_rw:
+      name: "Kotel - TUV čtení zápis"
+      id: kotel_tuv_rw
+      entity_category: diagnostic
+
+    max_ch_setpoint_rw:
+      name: "Kotel - maximum topení čtení zápis"
+      id: kotel_max_topeni_rw
+      entity_category: diagnostic
+
+    # -----------------------------------------------------
+    # PORUCHY / DIAGNOSTIKA
+    # -----------------------------------------------------
+
+    service_request:
+      name: "Kotel - požadavek servisu"
+      id: kotel_servis
+      entity_category: diagnostic
+
+    lockout_reset:
+      name: "Kotel - lockout reset"
+      id: kotel_lockout
+      entity_category: diagnostic
+
+    low_water_pressure:
+      name: "Kotel - nízký tlak vody"
+      id: kotel_nizky_tlak
+      entity_category: diagnostic
+
+    flame_fault:
+      name: "Kotel - porucha plamene"
+      id: kotel_porucha_plamene
+      entity_category: diagnostic
+
+    air_pressure_fault:
+      name: "Kotel - porucha tlaku vzduchu"
+      id: kotel_porucha_vzduchu
+      entity_category: diagnostic
+
+    water_over_temp:
+      name: "Kotel - přehřátí vody"
+      id: kotel_prehriti
+      entity_category: diagnostic
+
+# =========================================================
+# OPEN THERM PŘEPÍNAČE
+# =========================================================
+
+switch:
+
+  - platform: opentherm
+
+    ch_enable:
+      name: "Kotel - topení povoleno"
+      id: kotel_topeni_povoleno
+      restore_mode: RESTORE_DEFAULT_ON
+
+    dhw_enable:
+      name: "Kotel - TUV povoleno"
+      id: kotel_tuv_povoleno
+      restore_mode: RESTORE_DEFAULT_ON
+
+    cooling_enable:
+      name: "Kotel - chlazení povoleno"
+      id: kotel_chlazeni_povoleno
+
+    otc_active:
+      name: "Kotel - ekvitermní regulace OT"
+      id: kotel_otc_aktivni
+
+    ch2_active:
+      name: "Kotel - CH2 povoleno"
+      id: kotel_ch2_povoleno
+
+    summer_mode_active:
+      name: "Kotel - letní režim"
+      id: kotel_letni_rezim
+
+    dhw_block:
+      name: "Kotel - blokace TUV"
+      id: kotel_blokace_tuv
+
+# Restart ESP – jediný doplněk proti původní konfiguraci; V5 ho použije, když kotel nezapaluje
+button:
+  - platform: restart
+    name: "OpenTherm - restart ESP"
+    entity_category: diagnostic
