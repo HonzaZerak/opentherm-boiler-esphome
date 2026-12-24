@@ -16,7 +16,15 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 ![Entities in Home Assistant](docs/ha-entities.png)
 *What you get in Home Assistant – real entities from my installation (entity names in Czech).*
 
+## Hardware used
+* **Wemos D1 mini** (ESP8266)
+* **[DIYLESS Master OpenTherm Shield](https://diyless.com/product/master-opentherm-shield)** – plugs directly onto the
+  D1 mini; the two-wire OpenTherm cable from the boiler goes into its green screw terminal.
+  Power the shield / D1 mini as described on the DIYLESS product page.
+* 2× DS18B20 probes (optional) + 4k7 pull-up resistor
+
 ## Wiring
+The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shield:
 | D1 mini | Shield |
 |---|---|
 | D2 (GPIO4) | OpenTherm IN |
