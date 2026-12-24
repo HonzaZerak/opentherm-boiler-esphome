@@ -13,6 +13,9 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 * DS18B20 flow & return temperature (independent of the boiler sensors) on D5
 * Wi-Fi tuned for stability (no power save), reset-reason diagnostics
 
+![Viessmann Vitodens boiler with OpenTherm](docs/boiler.jpg)
+*My boiler – Viessmann Vitodens 111-W (OpenTherm).*
+
 ![Entities in Home Assistant](docs/ha-entities.png)
 *What you get in Home Assistant – real entities and values from my installation.*
 
@@ -31,6 +34,12 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 *The shield (pin labels on the bottom) and stacked on a D1 mini with the OpenTherm cable in the green terminal.
 Images © [DIYLESS](https://diyless.com/product/master-opentherm-shield), shown from their product page.*
 
+**My installation:**
+
+![Shield with D1 mini installed, OpenTherm cable and DS18B20 wires](docs/shield-installed.jpg)
+*The shield stacked on the D1 mini; the white wires (with heat-shrink) are the DS18B20 probes soldered to the
+D1 mini pins, the blue/brown cable is the OpenTherm line from the boiler, power over USB.*
+
 ## Wiring
 ![Wiring schematic](docs/wiring.png)
 
@@ -41,7 +50,36 @@ The shield is stacked on the D1 mini, so the OpenTherm pins are fixed by the shi
 | D1 (GPIO5) | OpenTherm OUT |
 | D5 (GPIO14) | DS18B20 bus (flow + return), 4k7 pull-up |
 
-Put the addresses of **your** DS18B20 probes into the YAML (see the ESPHome log).
+
+### DS18B20 probes (optional)
+Two DS18B20 probes clamped on the **flow** and **return** pipes give temperatures independent of the boiler's own
+sensors (handy to check the boiler, or the real ΔT of the heating circuit). Both probes share one bus on D5:
+* DATA (yellow) → **D5**, VDD (red) → **3V3**, GND (black) → **G**, and a **4k7 resistor between DATA and VDD**
+* insulate the probes against the pipe with a bit of thermal paste + insulation sleeve for correct readings
+
+The code is already in [`opentherm-boiler.yaml`](opentherm-boiler.yaml):
+```yaml
+one_wire:
+  - platform: gpio
+    pin: GPIO14          # D5
+
+sensor:
+  - platform: dallas_temp
+    address: 0x0000000000000000   # <-- your return probe
+    name: "Return water (DS18B20)"
+    accuracy_decimals: 1
+    update_interval: 10s
+  - platform: dallas_temp
+    address: 0x0000000000000000   # <-- your flow probe
+    name: "Flow water (DS18B20)"
+    accuracy_decimals: 1
+    update_interval: 10s
+```
+**Finding the addresses:** flash the firmware, open the ESPHome log – at boot it lists every probe found on the bus
+(`Found devices:` followed by `0x…` addresses). Warm one pipe (or hold one probe in your hand) to see which address is which, and put
+them into the YAML.
+
+**Without probes:** delete the `one_wire:` block and the two `dallas_temp` sensors – everything else works the same.
 
 ## Code
 The complete ESPHome firmware is in **[`opentherm-boiler.yaml`](opentherm-boiler.yaml)**.
