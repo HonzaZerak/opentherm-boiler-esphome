@@ -13,6 +13,9 @@ Full OpenTherm control and monitoring of a gas boiler with a **D1 mini** and the
 * DS18B20 flow & return temperature (independent of the boiler sensors) on D5
 * Wi-Fi tuned for stability (no power save), reset-reason diagnostics
 
+![Entities in Home Assistant](docs/ha-entities.png)
+*What you get in Home Assistant – real entities from my installation (entity names in Czech).*
+
 ## Wiring
 | D1 mini | Shield |
 |---|---|
@@ -38,7 +41,7 @@ Gas appliance – connect only to the boiler's OpenTherm terminals (low voltage)
 * [wattrouter-eco-usb-reader](https://github.com/HonzaZerak/wattrouter-eco-usb-reader) – WATTrouter ECO – USB read-only reader
 * [well-level-modbus-esphome](https://github.com/HonzaZerak/well-level-modbus-esphome) – Well water level & volume (RS485 Modbus)
 * [robot-vacuum-door-servo-esphome](https://github.com/HonzaZerak/robot-vacuum-door-servo-esphome) – Servo door for a robot vacuum house
-* [electricity-water-meter-esphome](https://github.com/HonzaZerak/electricity-water-meter-esphome) – Smart electricity meter (DLMS RS485) + water meter
+* [electricity-meter-dlms-esphome](https://github.com/HonzaZerak/electricity-meter-dlms-esphome) – Smart electricity meter EG.D (DLMS RS485, RJ-12)
 
 ## Author
 
